@@ -11,13 +11,12 @@ Table Game {
 
 Table Player {
     id int pk
-    username varchar    
 }
 
 Table GamePicture {
     id int pk
-    player_id int
-    game_id int
+    player_id int [ref: > Player.id]
+    game_id int [ref: > Game.id]
     image_url varchar
     upload_date datetime
 }
@@ -29,8 +28,8 @@ Table Category {
 
 Table GameCategory {
     id int pk
-    game_id int
-    category_id int
+    game_id int [ref: > Game.id]
+    category_id int [ref: > Category.id]
 }
 
 Table Review {
