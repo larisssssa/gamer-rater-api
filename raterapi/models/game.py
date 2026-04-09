@@ -12,3 +12,4 @@ class Game(models.Model):
     release_year = models.IntegerField()
     player_count = models.IntegerField()
     est_play_time = models.IntegerField()
+    categories = models.ManyToManyField("Category")

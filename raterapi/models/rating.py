@@ -8,3 +8,6 @@ class Rating(models.Model):
     game = models.ForeignKey(Game, on_delete=models.CASCADE)
     rating = models.IntegerField()
     date = models.DateField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["user", "game"])]
