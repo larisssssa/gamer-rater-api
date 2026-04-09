@@ -1,0 +1,52 @@
+Table Game {
+    id int pk
+    title varchar [unique]
+    description varchar
+    designer varchar
+    release_year int
+    player_count int
+    etp int
+    age_rec int
+}
+
+Table Player {
+    id int pk
+    username varchar    
+}
+
+Table GamePicture {
+    id int pk
+    player_id int
+    game_id int
+    image_url varchar
+    upload_date datetime
+}
+
+Table Category {
+    id int pk
+    name varchar
+}
+
+Table GameCategory {
+    id int pk
+    game_id int
+    category_id int
+}
+
+Table Review {
+    id int pk
+    player_id int [ref: > Player.id]
+    game_id int [ref: > Game.id]
+    review varchar
+    date datetime
+}
+
+Table Rating {
+    in int pk
+    player_id int [ref: > Player.id]
+    game_id int [ref: > Game.id]
+    rating int
+    date datetime
+}
+
+
